@@ -1,0 +1,331 @@
+/* ====== Global Variables ====== */
+:root {
+  /* Brand Colors */
+  --brand-base:       #ff6088;  /* Main brand color */
+  --brand-accent:     #fd8493;  /* Accent color */
+  --brand-contrast:   #fbc8cf;  /* Contrast color */
+  --brand-background: #ffe8ee;  /* Background color */
+  --brand-text:       #333;     /* Text color */
+  --brand-light:      #fbc8cf;  /* Light color for shadows or backgrounds */
+  --brand-dark:       #d14d7a;  /* Dark color for text or headings */
+  
+  /* RGB values for opacity variations */
+  --brand-light-rgb: 251, 200, 207;
+  
+  /* Theme colors */
+  --primary-color: var(--brand-base);
+  --secondary-color: var(--brand-accent);
+  --background-color: var(--brand-background);
+  --accent-color: var(--brand-contrast);
+  --link-color: var(--brand-dark);
+  --link-hover: #ffffff;
+  --link-background: rgba(255, 255, 255, 0.1);
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ====== Global Reset ====== */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+a:focus,
+a:visited,
+a:active {
+  outline: none;
+}
+
+.avocado {
+  position: relative;
+  width: 100px;
+  height: 120px;
+  animation: bounce 2s infinite ease-in-out;
+}
+
+.avocado-body {
+  width: 100%;
+  height: 100%;
+  background: var(--brand-base);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  border: 2px solid var(--brand-accent);
+  position: relative;
+  overflow: hidden;
+}
+
+.avocado-body::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  width: 60%;
+  height: 60%;
+  background: var(--brand-dark);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.avocado-seed {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  background: var();
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: rotate 4s infinite linear;
+}
+
+/* ====== Background Styles ====== */
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  max-height: 100%;
+  background: linear-gradient(135deg, var(--brand-base), var(--brand-accent));
+  z-index: -1;
+  animation: gradientAnimation 10s infinite alternate;
+}
+
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ====== General Styles ====== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  color: var(--brand-text);
+  background-color: var(--brand-background);
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeIn 1s ease 3s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+h1 {
+  font-size: 3rem;
+  color: var(--brand-accent);
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+h1 span {
+  color: var(--brand-base);
+}
+
+h3 {
+  font-size: 1.5rem;
+  color: var(--brand-accent);
+  margin-bottom: 30px;
+}
+
+/* ====== Logo Styles ====== */
+.container-logo {
+  margin-bottom: 30px;
+  position: relative;
+  perspective: 1000px; /* Enable 3D perspective */
+}
+
+.logo {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  transform-style: preserve-3d;
+  animation: float 4s infinite ease-in-out;
+}
+
+.logo-img {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  border: 3px solid var(--brand-accent);
+  box-shadow: 0 8px 25px var(--shadow-color);
+  transform: translateZ(20px); /* Move logo forward in 3D space */
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.logo-shadow {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  width: 80%;
+  height: 20px;
+  background: var(--shadow-color);
+  border-radius: 50%;
+  filter: blur(10px);
+  transform: translateX(-50%);
+  animation: shadow 4s infinite ease-in-out;
+}
+
+/* Logo Hover Effects */
+.logo:hover .logo-img {
+  transform: translateZ(40px) rotateY(20deg); /* 3D rotation on hover */
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* ====== Social Links Styles ====== */
+.social-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.social-links li {
+  display: inline-block;
+}
+
+.social-button {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--brand-dark);
+  background: var(--brand-light);
+  padding: 15px 25px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+}
+
+.social-button:hover {
+  background: var(--brand-base);
+  color: var(--brand-light);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.social-button i {
+  font-size: 1.5rem;
+  margin-right: 10px;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.text-1 {
+  font-size: 0.9rem;
+  color: rgba(var(--brand-light-rgb), 0.8);
+}
+
+.text-2 {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* ====== Responsive Design ====== */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  .social-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .social-button {
+    padding: 10px 20px;
+  }
+}
+
+/* ====== Animations ====== */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes rotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-10deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(10deg);
+  }
+}
+
+@keyframes fade {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shadow {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(0.8);
+  }
+}

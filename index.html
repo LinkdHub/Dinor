@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dino Accessories</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="image/logo.ico" type="image/svg+xml" />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  </head>
+
+  <body
+    class="min-h-screen px-4 flex flex-col"
+  >
+    <!-- Loader Section -->
+    <div
+      id="loader"
+      class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center transition-opacity duration-500"
+    >
+      <div class="loader-animation relative w-24 h-24 mb-4">
+        <div
+          class="absolute inset-0 rounded-full border-4 border-t-4 border-t-[var(--brand-base)] border-[var(--brand-accent)]/30 animate-spin"
+        ></div>
+        <img
+          src="image/logo-no-bg.png"
+          alt="Dinor Logo"
+          class="w-16 h-16 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+        />
+      </div>
+      <p class="text-[var(--brand-dark)] font-medium">Loading...</p>
+    </div>
+
+    <!-- Main Content -->
+    <main
+      id="content"
+      class="flex-1 flex flex-col items-center justify-center py-12 max-w-screen-sm mx-auto text-center"
+    >
+      <img
+        src="image/logo-no-bg.png"
+        alt="Dinor Logo"
+        class="w-36 h-36 mx-auto mb-6"
+      />
+
+      <h1
+        class="text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--brand-dark)] mb-4"
+      >
+        Welcome to DINOR
+      </h1>
+      <p class="text-base sm:text-lg text-[var(--brand-text)]/80 mb-8">
+        Discover our communication channels and connect with us on your favorite
+        platforms.
+      </p>
+
+      <!-- Social Buttons With Icons -->
+      <!-- Social Buttons With Icons -->
+      <div class="flex flex-wrap justify-center gap-4 w-full">
+        <!-- Instagram -->
+        <a
+          href="https://www.instagram.com/dinoraccessories22?igsh=Y21zbzdqbmgwMno4&utm_source=qr"
+          target="_blank"
+          class="w-full sm:w-auto"
+        >
+          <button
+            class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold px-5 py-3 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3"
+          >
+            <!-- Instagram Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-5 h-5"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </button>
+        </a>
+
+        <!-- Facebook -->
+        <a
+          href="https://www.facebook.com/share/1CytAKirEh/?mibextid=wwXIfr"
+          target="_blank"
+          class="w-full sm:w-auto"
+        >
+          <button
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-3 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3"
+          >
+            <!-- Facebook Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="w-5 h-5"
+            >
+              <path
+                d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+              ></path>
+            </svg>
+            <span>Facebook</span>
+          </button>
+        </a>
+
+        <!-- WhatsApp -->
+        <a
+          href="https://wa.me/201008072312"
+          target="_blank"
+          class="w-full sm:w-auto"
+        >
+          <button
+            class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold px-5 py-3 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3"
+          >
+            <!-- WhatsApp Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="w-5 h-5"
+            >
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.966-.273-.099-.471-.148-.67.15-.197.297-.767.963-.94 1.16-.173.199-.347.222-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.795-1.484-1.77-1.66-2.07-.173-.297-.018-.458.132-.606.136-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.492.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.36-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.549 4.142 1.595 5.945L0 24l6.335-1.652a11.882 11.882 0 005.723 1.467h.005c6.554 0 11.89-5.335 11.89-11.893 0-3.18-1.256-6.19-3.53-8.474"
+              />
+            </svg>
+            <span>WhatsApp</span>
+          </button>
+        </a>
+
+        <!-- TikTok -->
+        <a
+          href="https://www.tiktok.com/@dinoraccessories22?_t=ZS-90ekD0rdJkv&_r=1"
+          target="_blank"
+          class="w-full sm:w-auto"
+        >
+          <button
+            class="w-full bg-black text-white font-semibold px-5 py-3 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3"
+          >
+            <!-- TikTok Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-tiktok"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"
+              />
+            </svg>
+            <span>TikTok</span>
+          </button>
+        </a>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      id="footer"
+      class="w-screen -mx-4 px-4 mt-auto text-sm py-3 shadow-lg flex flex-col items-center justify-center gap-1 bg-gradient-to-r from-[var(--brand-light)]/90 to-[var(--brand-background)]/90 backdrop-blur-sm border-t border-[var(--brand-accent)]/20"
+    >
+      <div class="flex items-center justify-center gap-2">
+        <span class="text-[var(--brand-dark)] font-medium">
+          &copy; 2025 Dinor. All rights reserved.
+        </span>
+        <img
+          src="image/logo-no-bg.png"
+          alt="Dinor Logo"
+          class="w-8 h-8 drop-shadow-sm"
+        />
+      </div>
+      <a
+        href="https://ziad-abaza.github.io/Portfolio/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs text-blue-500 hover:text-[var(--brand-dark)] transition-colors duration-200"
+      >
+        Developed by ZH
+      </a>
+    </footer>
+
+    <script>
+      // Hide content initially
+      document.addEventListener("DOMContentLoaded", function () {
+        const content = document.getElementById("content");
+        const footer = document.getElementById("footer");
+        const loader = document.getElementById("loader");
+
+        // Hide content and footer initially
+        content.style.opacity = "0";
+        footer.style.opacity = "0";
+
+        // When everything is loaded
+        window.addEventListener("load", function () {
+          // Fade out loader
+          loader.style.opacity = "0";
+
+          // After fade out, hide loader and show content
+          setTimeout(function () {
+            loader.style.display = "none";
+
+            // Fade in content and footer
+            content.style.transition = "opacity 0.8s ease";
+            footer.style.transition = "opacity 0.8s ease";
+            content.style.opacity = "1";
+            footer.style.opacity = "1";
+          }, 500); // Match this with the CSS transition duration
+        });
+      });
+    </script>
+  </body>
+</html>
